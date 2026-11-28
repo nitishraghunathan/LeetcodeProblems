@@ -5,9 +5,9 @@ class Solution:
         counter = 0
         for i in range(numCourses):
             if i not in courses_dict:
-                courses_dict[i] = []
+                courses_dict[i] = set()
         for courses in prerequisites:
-            courses_dict[courses[0]].append(courses[1])
+            courses_dict[courses[0]].add(courses[1])
         for key,value in courses_dict.items():
             if len(value) == 0:
                 queue.append(key)
