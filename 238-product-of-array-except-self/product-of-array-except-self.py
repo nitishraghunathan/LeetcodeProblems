@@ -1,16 +1,11 @@
 class Solution:
-    def productExceptSelf(self, nums: List[int]) -> List[int]:
-        result = [1]*(len(nums))
-        product = 1
-        result[0] = nums[0]
-        for i in range(1, len(nums)):
-            product *= nums[i-1]
-            result[i] = product
-        product = 1
-        for j in range(len(nums)-2, -1, -1):
-            product *= nums[j+1]
-            if j == 0:
-                result[j] = product
-            else:
-                result[j] *= product
-        return result
+    def productExceptSelf(self, nums: list[int]) -> list[int]:
+        left_product = [1]*len(nums)
+        for index in range(1, len(nums)):
+                left_product[index] = nums[index-1]*left_product[index-1]
+        r_product = 1
+        for index in range(len(nums)-2, -1,-1):
+            r_product *= nums[index+1]
+            left_product[index] *=r_product 
+        return left_product
+
