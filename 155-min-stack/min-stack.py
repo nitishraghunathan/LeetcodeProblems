@@ -1,34 +1,36 @@
 class MinStack:
-    """
-    instead of pushing a single elemtent, we can push an array of elements 
-    1st index would be the element and the second index would be the minimum element
-    """
+
     def __init__(self):
         self.stack = []
         
 
-    def push(self, val: int) -> None:
-        if not self.stack:
-            self.stack.append((val,val))
+    def push(self, value: int) -> None:
+        if self.stack:
+            self.stack.append((value, min(value, self.stack[-1][1])))
             return
-        current_min = self.stack[-1][1]
-        self.stack.append((val, min(val, current_min)))
-        return
+        self.stack.append((value,value))
+        
 
     def pop(self) -> None:
-        self.stack.pop()
-        return
+        if self.stack:
+            self.stack.pop()
+        
 
     def top(self) -> int:
-        return self.stack[-1][0]
-
+        if self.stack:
+           return self.stack[-1][0]
+        return -1
+        
     def getMin(self) -> int:
-        return self.stack[-1][1]
+        if self.stack:
+            return self.stack[-1][1]
+        return -1
+        
 
 
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
-# obj.push(val)
+# obj.push(value)
 # obj.pop()
 # param_3 = obj.top()
 # param_4 = obj.getMin()
