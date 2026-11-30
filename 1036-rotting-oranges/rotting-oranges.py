@@ -1,31 +1,35 @@
 class Solution:
-    def orangesRotting(self, grid: List[List[int]]) -> int:
-        counter = -1
-        def bfs(queue, grid):
-            nonlocal counter
-            directions = [[-1,0], [1,0], [0,1], [0,-1]]
-            while queue:
-                size = len(queue)
-                for i in range(size):
-                    x, y  = queue.pop(0)
-                    for direct in directions:
-                        new_x = x + direct[0]
-                        new_y = y + direct[1]
-                        if new_x < 0 or new_x > len(grid)-1 or new_y < 0 or new_y > len(grid[new_x])-1 or grid[new_x][new_y] !=1:
-                            continue
-                        queue.append([new_x, new_y])
-                        grid[new_x][new_y] = 2
-                counter +=1
-
-
+    def orangesRotting(self, grid: list[list[int]]) -> int:
         queue = []
         for i in range(len(grid)):
             for j in range(len(grid[i])):
                 if grid[i][j] == 2:
                     queue.append([i,j])
-        bfs(queue, grid)
+        visited = set()
+        directions = [[0,1],[0,-1],[1,0],[-1,0]]
+        counter = -1
+        while queue:
+            size = len(queue)
+            for i in range(size):
+                i, j = queue.pop(0)
+                location = f"{i}{j}"
+                if location not in visited:
+                    visited.add(location)
+                    for direction in directions:
+                        x, y = direction[0]+i, direction[1]+j
+                        if x < 0 or y <0 or x > len(grid)-1 or y > len(grid[x])-1 or grid[x][y]!=1:
+                            continue
+                        grid[x][y] = 2
+                        queue.append([x,y])
+            counter+=1
+        
         for i in range(len(grid)):
             for j in range(len(grid[i])):
-                if grid[i][j] == 1:
+                if grid[i][j] ==1:
                     return -1
-        return 0 if counter == -1 else counter
+        return counter if counter!=-1 else 0
+                    
+
+
+
+        
