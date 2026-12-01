@@ -1,19 +1,23 @@
 class Solution:
-    def permute(self, nums: List[int]) -> List[List[int]]:
+    def permute(self, nums: list[int]) -> list[list[int]]:
         result = []
         """
-        1. permutations to this problem
-        recursion, pass in a parameter
-            index, list and a result list
+        1. I need to use spping of indexes in a postion
+        How do i swap?
+        result.append(list())
+        for i in range(0, len(nums)):
+            if i!=index:
+                nums[i],nums[index] = nums[index], nums[i]
+                permute(nums, i)
+                nums[i],nums[index] = nums[index], nums[i]
         """
-        def define_permutations(nums, index):
+        def recursion(nums, index, tracker):
             if index == len(nums):
                 result.append(list(nums))
-                return result
             for i in range(index, len(nums)):
-                nums[i], nums[index] = nums[index], nums[i]
-                define_permutations(nums, index+1)
-                nums[i], nums[index] = nums[index], nums[i]
-            return result
-        define_permutations(nums, 0)
+                nums[i],nums[index] = nums[index], nums[i]
+                recursion(nums, index+1, tracker)
+                nums[i],nums[index] = nums[index], nums[i]
+            return
+        recursion(nums,0, set())
         return result
