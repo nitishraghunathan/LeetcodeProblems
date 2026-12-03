@@ -1,18 +1,19 @@
 class Solution:
-    def sortColors(self, nums: List[int]) -> None:
+    def sortColors(self, nums: list[int]) -> None:
         """
         Do not return anything, modify nums in-place instead.
         """
-        zero, first = 0, 0
-        second = len(nums) - 1
-        while first <= second:
-            if nums[first] == 0:
-                nums[first], nums[zero] = nums[zero], nums[first]
-                zero +=1
-                first+=1
-            elif nums[first] == 2:
-                nums[first], nums[second] = nums[second], nums[first]
-                second -=1
+        left, right = 0, len(nums)-1
+        counter = 0
+        while counter <= right:
+            if nums[counter] == 0:
+                nums[left], nums[counter] = nums[counter], nums[left]
+                left+=1
+                counter+=1
+            elif nums[counter] == 2:
+                nums[right], nums[counter] = nums[counter], nums[right]
+                right-=1
             else:
-                first+=1
-        return nums
+                counter+=1
+        
+        
