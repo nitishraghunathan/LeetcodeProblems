@@ -1,18 +1,17 @@
 class Solution:
-    def subsets(self, nums: List[int]) -> List[List[int]]:
-        result = set()
-        def subset(nums, subset_combination, index):
-            nonlocal result
+    def subsets(self, nums: list[int]) -> list[list[int]]:
+        result = []
+        def recursion(nums, index, new_array):
             if index == len(nums):
-                result.add(tuple(subset_combination))
-                return result
-            for i in range(index, len(nums)):
-                subset_combination.append(nums[i])
-                result = subset(nums, list(subset_combination), i+1)
-                subset_combination.pop()
-                result = subset(nums, list(subset_combination), i+1)
-            return result
-        result = subset(nums, [], 0)
-        return [list(iters) for iters in result]
+                result.append(list(new_array))
+                return
+            recursion(nums, index+1, new_array)
+            new_array.append(nums[index])
+            recursion(nums, index+1, new_array)
+            new_array.pop()
+            return
+        recursion(nums, 0, [])
+        return result
+            
 
         
