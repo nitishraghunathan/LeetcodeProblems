@@ -1,32 +1,27 @@
 from collections import deque
 
 class Solution:
-    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:
-        def valid(row, col):
-            return 0 <= row < m and 0 <= col < n
-        
-        matrix = [row[:] for row in mat]
-        m = len(matrix)
-        n = len(matrix[0])
+    def updateMatrix(self, mat: list[list[int]]) -> list[list[int]]:
+        rows, cols = len(mat), len(mat[0])
         queue = deque()
-        seen = set()
         
-        for row in range(m):
-            for col in range(n):
-                if matrix[row][col] == 0:
-                    queue.append((row, col, 0))
-                    seen.add((row, col))
+        # 1. Enqueue all 0s and mark 1s as unvisited (-1)
+        for r in range(rows):
+            for c in range(cols):
+                if mat[r][c] == 0:
+                    queue.append((r, c))
+                else:
+                    mat[r][c] = -1
+                    
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
         
-        directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
-
+        # 2. Expand outward level by level
         while queue:
-            row, col, steps = queue.popleft()
-            
-            for dx, dy in directions:
-                next_row, next_col = row + dy, col + dx
-                if (next_row, next_col) not in seen and valid(next_row, next_col):
-                    seen.add((next_row, next_col))
-                    queue.append((next_row, next_col, steps + 1))
-                    matrix[next_row][next_col] = steps + 1
-        
-        return matrix
+            r, c = queue.popleft()
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows and 0 <= nc < cols and mat[nr][nc] == -1:
+                    mat[nr][nc] = mat[r][c] + 1
+                    queue.append((nr, nc))
+                    
+        return mat
