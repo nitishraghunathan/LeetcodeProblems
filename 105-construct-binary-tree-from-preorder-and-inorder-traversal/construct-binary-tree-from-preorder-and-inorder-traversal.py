@@ -9,7 +9,7 @@ class Solution:
         pre_index = [0]
         def recursion(left, right):
             if left > right:
-                return
+                return None
             val = preorder[pre_index[0]]
             root = TreeNode(val)
             index= inorder.index(val)
@@ -17,7 +17,5 @@ class Solution:
             root.left = recursion(left, index-1)
             root.right = recursion(index+1, right)
             return root
-        return recursion(0, len(preorder)-1)
-
-
+        return recursion(0,len(preorder)-1)
         
