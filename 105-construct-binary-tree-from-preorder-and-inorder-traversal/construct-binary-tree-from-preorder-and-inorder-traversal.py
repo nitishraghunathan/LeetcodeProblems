@@ -7,14 +7,17 @@
 class Solution:
     def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
         pre_index = [0]
-        def recursion(preorder, inorder, left, right):
+        def recursion(left, right):
             if left > right:
-                return None
-            root = TreeNode(preorder[pre_index[0]])
-            mid = inorder.index(preorder[pre_index[0]])
+                return
+            val = preorder[pre_index[0]]
+            root = TreeNode(val)
+            index= inorder.index(val)
             pre_index[0] +=1
-            root.left = recursion(preorder, inorder, left, mid-1)
-            root.right = recursion(preorder, inorder, mid+1, right)
+            root.left = recursion(left, index-1)
+            root.right = recursion(index+1, right)
             return root
-        return recursion(preorder, inorder, 0, len(preorder)-1)
+        return recursion(0, len(preorder)-1)
+
+
         
