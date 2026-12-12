@@ -5,17 +5,16 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        preorder_index = [0]
-        def dfs(left, right):
+    def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
+        pre_index = [0]
+        def recursion(preorder, inorder, left, right):
             if left > right:
                 return None
-            val = preorder[preorder_index[0]]
-            root = TreeNode(val)
-            index = inorder.index(val)
-            preorder_index[0] +=1
-            root.left = dfs(left, index-1)
-            root.right = dfs(index+1, right)
+            root = TreeNode(preorder[pre_index[0]])
+            mid = inorder.index(preorder[pre_index[0]])
+            pre_index[0] +=1
+            root.left = recursion(preorder, inorder, left, mid-1)
+            root.right = recursion(preorder, inorder, mid+1, right)
             return root
-        return dfs(0, len(preorder)-1)
+        return recursion(preorder, inorder, 0, len(preorder)-1)
         
