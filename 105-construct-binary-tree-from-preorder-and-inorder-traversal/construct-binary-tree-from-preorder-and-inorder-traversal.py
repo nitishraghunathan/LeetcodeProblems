@@ -8,15 +8,13 @@ class Solution:
     def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
         pre_index = [0]
         def recursion(left, right):
-            if left >right:
+            if left > right:
                 return None
             val = preorder[pre_index[0]]
+            pre_index[0] +=1
             root = TreeNode(val)
-            pre_index[0]+=1
             index = inorder.index(val)
             root.left = recursion(left, index-1)
             root.right = recursion(index+1, right)
             return root
         return recursion(0, len(inorder)-1)
-
-        
